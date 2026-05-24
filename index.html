@@ -233,7 +233,7 @@
                 </div>
             </button>
 
-            <button class="action-card blood-gradient rounded-2xl p-4 flex items-center gap-3 shadow-sm border-0 text-white text-left">
+            <button onclick="showPage('blood')" class="action-card blood-gradient rounded-2xl p-4 flex items-center gap-3 shadow-sm border-0 text-white text-left">
                 <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:rgba(255,255,255,0.2);">
                     <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
@@ -243,7 +243,7 @@
                 </div>
             </button>
 
-            <button class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
+            <button onclick="showPage('history')" class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
                 <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:var(--red-soft); color:var(--red-primary);">
                     <i class="fa-solid fa-clock-rotate-left"></i>
                 </div>
@@ -253,7 +253,7 @@
                 </div>
             </button>
 
-            <button class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
+            <button onclick="showPage('profile')" class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
                 <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:var(--red-soft); color:var(--red-primary);">
                     <i class="fa-solid fa-user-pen"></i>
                 </div>
@@ -974,8 +974,387 @@
 <!-- ════════════════════ END PROFILE ════════════════════ -->
 
 
+<!-- ════════════════════ CHAT LIST PAGE ════════════════════ -->
+<div id="page-chat" class="page">
+
+    <header class="sticky top-0 z-40 bg-white" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-comment-dots text-2xl" style="color:var(--red-primary);"></i>
+                <div>
+                    <h2 class="text-lg font-black leading-none" style="color:var(--red-dark);">চ্যাট</h2>
+                    <p class="text-[11px] text-gray-400">Inbox · ৩টি নতুন বার্তা</p>
+                </div>
+            </div>
+            <button class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--red-soft);">
+                <i class="fa-solid fa-pen text-sm" style="color:var(--red-primary);"></i>
+            </button>
+        </div>
+        <!-- Search bar -->
+        <div class="w-11/12 mx-auto pb-3">
+            <div class="flex items-center gap-2 rounded-full px-4 py-2.5" style="background:#f5f5f5; border:1.5px solid #eee;">
+                <i class="fa-solid fa-magnifying-glass text-sm text-gray-400"></i>
+                <input type="text" placeholder="কথোপকথন খুঁজুন..." class="bg-transparent flex-1 outline-none text-sm text-gray-600 placeholder-gray-300">
+            </div>
+        </div>
+    </header>
+
+    <!-- Conversation List -->
+    <div class="w-11/12 mx-auto mt-3 space-y-1 mb-4" id="convo-list">
+
+        <!-- Convo 1 — Unread -->
+        <div onclick="openChat('ফারহান হোসেন','O+','ফ','linear-gradient(135deg,var(--red-primary),var(--red-dark))')"
+             class="bg-white rounded-2xl px-4 py-3.5 flex items-center gap-3 cursor-pointer hover:shadow-md transition-all"
+             style="border:1.5px solid var(--red-border);">
+            <div class="relative flex-shrink-0">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-lg" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark));">ফ</div>
+                <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-primary);font-size:8px;line-height:16px;">O+</span>
+                <span class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white" style="background:#22c55e;"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                    <p class="font-bold text-sm" style="color:#1a1a1a;">ফারহান হোসেন</p>
+                    <p class="text-[11px] text-gray-400">এখন</p>
+                </div>
+                <p class="text-xs text-gray-500 truncate mt-0.5">ঠিক আছে, আমি আগামীকাল সকালে যেতে পারব ইনশাআল্লাহ</p>
+            </div>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white font-bold flex-shrink-0" style="background:var(--red-primary);">২</span>
+        </div>
+
+        <!-- Convo 2 — Unread -->
+        <div onclick="openChat('সুমাইয়া আক্তার','A+','স','linear-gradient(135deg,var(--red-chili),var(--red-primary))')"
+             class="bg-white rounded-2xl px-4 py-3.5 flex items-center gap-3 cursor-pointer hover:shadow-md transition-all"
+             style="border:1.5px solid var(--red-border);">
+            <div class="relative flex-shrink-0">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-lg" style="background:linear-gradient(135deg,var(--red-chili),var(--red-primary));">স</div>
+                <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-chili);font-size:8px;line-height:16px;">A+</span>
+                <span class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white" style="background:#22c55e;"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                    <p class="font-bold text-sm" style="color:#1a1a1a;">সুমাইয়া আক্তার</p>
+                    <p class="text-[11px] text-gray-400">৫ মি</p>
+                </div>
+                <p class="text-xs text-gray-500 truncate mt-0.5">আপনার রক্তের গ্রুপ কি নিশ্চিত B+?</p>
+            </div>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white font-bold flex-shrink-0" style="background:var(--red-primary);">১</span>
+        </div>
+
+        <!-- Convo 3 — Read -->
+        <div onclick="openChat('মাহমুদুল হক','B+','ম','linear-gradient(135deg,var(--red-dark),var(--red-primary))')"
+             class="bg-white rounded-2xl px-4 py-3.5 flex items-center gap-3 cursor-pointer hover:shadow-md transition-all"
+             style="border:1.5px solid #f0f0f0;">
+            <div class="relative flex-shrink-0">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-lg" style="background:linear-gradient(135deg,var(--red-dark),var(--red-primary));">ম</div>
+                <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-dark);font-size:8px;line-height:16px;">B+</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                    <p class="font-semibold text-sm text-gray-600">মাহমুদুল হক</p>
+                    <p class="text-[11px] text-gray-400">গতকাল</p>
+                </div>
+                <p class="text-xs text-gray-400 truncate mt-0.5">জাজাকাল্লাহ খায়ের ভাই 🙏</p>
+            </div>
+            <i class="fa-solid fa-check-double text-xs text-blue-400 flex-shrink-0"></i>
+        </div>
+
+        <!-- Convo 4 — Read -->
+        <div onclick="openChat('নাফিসা খানম','O−','না','linear-gradient(135deg,var(--red-primary),#ff6b6b)')"
+             class="bg-white rounded-2xl px-4 py-3.5 flex items-center gap-3 cursor-pointer hover:shadow-md transition-all"
+             style="border:1.5px solid #f0f0f0;">
+            <div class="relative flex-shrink-0">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-lg" style="background:linear-gradient(135deg,var(--red-primary),#ff6b6b);">না</div>
+                <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-primary);font-size:8px;line-height:16px;">O−</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                    <p class="font-semibold text-sm text-gray-600">নাফিসা খানম</p>
+                    <p class="text-[11px] text-gray-400">২ দিন আগে</p>
+                </div>
+                <p class="text-xs text-gray-400 truncate mt-0.5">আপনি: ধন্যবাদ আপা, অনেক উপকার হলো</p>
+            </div>
+            <i class="fa-solid fa-check-double text-xs text-blue-400 flex-shrink-0"></i>
+        </div>
+
+        <!-- Convo 5 — System / Emergency -->
+        <div class="rounded-2xl px-4 py-3.5 flex items-center gap-3" style="background:#FFF5F5; border:1.5px solid var(--red-border);">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 blood-gradient">
+                <i class="fa-solid fa-tower-broadcast text-white text-lg"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                    <p class="font-bold text-sm" style="color:var(--red-dark);">জরুরি নোটিফিকেশন</p>
+                    <p class="text-[11px] text-gray-400">৩ ঘণ্টা</p>
+                </div>
+                <p class="text-xs mt-0.5" style="color:var(--red-primary);">আপনার কাছাকাছি O− রক্ত প্রয়োজন — ঢাকা মেডিকেল</p>
+            </div>
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:var(--red-primary);"></span>
+        </div>
+    </div>
+</div>
+<!-- ════════════════════ END CHAT LIST ════════════════════ -->
+
+
+<!-- ════════════════════ CHAT WINDOW PAGE ════════════════════ -->
+<div id="page-chatwindow" class="page" style="display:flex;flex-direction:column;height:100vh;">
+
+    <!-- Chat Header -->
+    <header class="flex-shrink-0 bg-white z-40" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto py-3 flex items-center gap-3">
+            <button onclick="showPage('chat')" class="w-9 h-9 flex items-center justify-center rounded-full flex-shrink-0" style="background:var(--red-soft);">
+                <i class="fa-solid fa-arrow-left text-sm" style="color:var(--red-dark);"></i>
+            </button>
+            <div class="relative flex-shrink-0">
+                <div id="cw-avatar" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark));">ফ</div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white" style="background:#22c55e;"></span>
+            </div>
+            <div class="flex-1">
+                <p id="cw-name" class="font-black text-sm" style="color:var(--red-dark);">ফারহান হোসেন</p>
+                <p class="text-[11px] text-green-500 font-semibold flex items-center gap-1">
+                    <span id="cw-blood" class="text-[10px] font-black px-1.5 rounded" style="background:var(--red-soft);color:var(--red-primary);">O+</span>
+                    অনলাইন
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <a id="cw-call" href="tel:01712345678" class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--red-soft);">
+                    <i class="fa-solid fa-phone text-sm" style="color:var(--red-primary);"></i>
+                </a>
+                <a id="cw-wa" href="https://wa.me/8801712345678" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center" style="background:#dcfce7;">
+                    <i class="fa-brands fa-whatsapp text-sm text-green-600"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Messages area -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="background:var(--red-soft); padding-bottom:80px;">
+
+        <!-- Date stamp -->
+        <div class="text-center">
+            <span class="text-[11px] text-gray-400 bg-white px-3 py-1 rounded-full shadow-sm">আজ</span>
+        </div>
+
+        <!-- Incoming -->
+        <div class="flex items-end gap-2 slide-up">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-white text-xs flex-shrink-0" id="cw-mini-avatar" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark));">ফ</div>
+            <div class="max-w-[72%]">
+                <div class="rounded-2xl rounded-bl-sm px-4 py-2.5 shadow-sm" style="background:white;">
+                    <p class="text-sm text-gray-700">আসসালামু আলাইকুম ভাই, আপনার কাছে রক্তের অনুরোধ পেলাম।</p>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1 ml-1">১০:২৩ AM</p>
+            </div>
+        </div>
+
+        <!-- Outgoing -->
+        <div class="flex items-end justify-end gap-2 slide-up" style="animation-delay:0.05s;">
+            <div class="max-w-[72%]">
+                <div class="rounded-2xl rounded-br-sm px-4 py-2.5 shadow-sm blood-gradient">
+                    <p class="text-sm text-white">ওয়ালাইকুম আসালাম। হ্যাঁ, ঢাকা মেডিকেলে রোগীর জন্য O+ দরকার।</p>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1 mr-1 text-right">১০:২৫ AM ✓✓</p>
+            </div>
+        </div>
+
+        <!-- Incoming -->
+        <div class="flex items-end gap-2 slide-up" style="animation-delay:0.1s;">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-white text-xs flex-shrink-0" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark));">ফ</div>
+            <div class="max-w-[72%]">
+                <div class="rounded-2xl rounded-bl-sm px-4 py-2.5 shadow-sm" style="background:white;">
+                    <p class="text-sm text-gray-700">ইনশাআল্লাহ আমি দিতে পারব। কত ব্যাগ দরকার?</p>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1 ml-1">১০:২৭ AM</p>
+            </div>
+        </div>
+
+        <!-- Outgoing -->
+        <div class="flex items-end justify-end gap-2 slide-up" style="animation-delay:0.15s;">
+            <div class="max-w-[72%]">
+                <div class="rounded-2xl rounded-br-sm px-4 py-2.5 shadow-sm blood-gradient">
+                    <p class="text-sm text-white">মাত্র ১ ব্যাগ। অপারেশন কাল সকাল ৯টায়।</p>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1 mr-1 text-right">১০:২৮ AM ✓✓</p>
+            </div>
+        </div>
+
+        <!-- Incoming -->
+        <div class="flex items-end gap-2 slide-up" style="animation-delay:0.2s;">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-white text-xs flex-shrink-0" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark));">ফ</div>
+            <div class="max-w-[72%]">
+                <div class="rounded-2xl rounded-bl-sm px-4 py-2.5 shadow-sm" style="background:white;">
+                    <p class="text-sm text-gray-700">ঠিক আছে, আমি আগামীকাল সকালে যেতে পারব ইনশাআল্লাহ 🤲</p>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1 ml-1">এখন</p>
+            </div>
+        </div>
+
+        <!-- Scroll anchor -->
+        <div id="chat-bottom"></div>
+    </div>
+
+    <!-- Input Box — fixed at bottom inside flex container -->
+    <div class="flex-shrink-0 bg-white px-3 py-2.5" style="border-top:2px solid var(--red-border); position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:28rem; z-index:60;">
+        <div class="flex items-center gap-2">
+            <button class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--red-soft);">
+                <i class="fa-solid fa-paperclip text-sm" style="color:var(--red-primary);"></i>
+            </button>
+            <div class="flex-1 flex items-center gap-2 rounded-full px-4 py-2" style="background:#f5f5f5; border:1.5px solid #eee;">
+                <input id="msg-input" type="text" placeholder="বার্তা লিখুন..." class="bg-transparent flex-1 outline-none text-sm text-gray-700 placeholder-gray-400" onkeypress="if(event.key==='Enter')sendMsg()">
+                <button onclick="sendMsg()" class="w-7 h-7 rounded-full flex items-center justify-center" style="background:var(--red-primary);">
+                    <i class="fa-solid fa-paper-plane text-white text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ════════════════════ END CHAT WINDOW ════════════════════ -->
+
+
+<!-- ════════════════════ HISTORY PAGE ════════════════════ -->
+<div id="page-history" class="page">
+
+    <header class="sticky top-0 z-40 bg-white" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto py-3 flex items-center gap-3">
+            <button onclick="showPage('home')" class="w-9 h-9 flex items-center justify-center rounded-full" style="background:var(--red-soft);">
+                <i class="fa-solid fa-arrow-left text-sm" style="color:var(--red-dark);"></i>
+            </button>
+            <div>
+                <h2 class="text-lg font-black leading-none" style="color:var(--red-dark);">দানের ইতিহাস</h2>
+                <p class="text-[11px] text-gray-400">Donation History · মোট ৭ বার</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Summary card -->
+    <div class="w-11/12 mx-auto mt-4 slide-up">
+        <div class="blood-gradient rounded-3xl p-5 text-white relative overflow-hidden">
+            <div class="deco-circle w-32 h-32" style="top:-25px;right:-15px;"></div>
+            <div class="relative z-10 grid grid-cols-3 gap-2 text-center">
+                <div>
+                    <p class="text-3xl font-black">৭</p>
+                    <p class="text-[11px] opacity-65 mt-0.5">মোট রক্তদান</p>
+                </div>
+                <div class="border-x border-white/20">
+                    <p class="text-3xl font-black">৩.৫ L</p>
+                    <p class="text-[11px] opacity-65 mt-0.5">মোট রক্ত দিয়েছি</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-black">৭</p>
+                    <p class="text-[11px] opacity-65 mt-0.5">জীবন বাঁচিয়েছি</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History list -->
+    <div class="w-11/12 mx-auto mt-4 mb-6 space-y-3">
+        <!-- Year label -->
+        <p class="text-xs font-black text-gray-400 pl-1">২০২৫</p>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border);">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-primary);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">ঢাকা মেডিকেল কলেজ</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>১৫ ফেব্রুয়ারি ২০২৫
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <p class="text-xs font-black text-gray-400 pl-1 pt-1">২০২৪</p>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.06s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-dark);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">স্কয়ার হাসপাতাল</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>৩ নভেম্বর ২০২৪
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.12s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-chili);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">ইউনাইটেড হাসপাতাল</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>২০ জুলাই ২০২৪
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.18s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-primary);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">বঙ্গবন্ধু মেডিকেল</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>১১ মার্চ ২০২৪
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <p class="text-xs font-black text-gray-400 pl-1 pt-1">২০২৩</p>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.24s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-dark);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">এভার কেয়ার হাসপাতাল</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>৫ সেপ্টেম্বর ২০২৩
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.3s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-chili);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">ল্যাবএইড হাসপাতাল</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>২৯ মে ২০২৩
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.36s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-primary);">B+</div>
+            <div class="flex-1">
+                <p class="text-sm font-bold" style="color:#1a1a1a;">ঢাকা মেডিকেল কলেজ</p>
+                <p class="text-xs text-gray-400 mt-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day text-[10px]" style="color:var(--red-primary);"></i>১৪ জানুয়ারি ২০২৩
+                    <span class="font-semibold text-gray-600">· ১ ব্যাগ</span>
+                </p>
+            </div>
+            <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-2 bg-white rounded-2xl p-4 shadow-sm flex items-center gap-3 slide-up" style="border:2px dashed var(--red-border); animation-delay:0.4s;">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--red-soft);">
+                <i class="fa-solid fa-plus text-lg" style="color:var(--red-primary);"></i>
+            </div>
+            <div>
+                <p class="font-bold text-sm" style="color:var(--red-dark);">নতুন দান যোগ করুন</p>
+                <p class="text-[11px] text-gray-400">ম্যানুয়ালি রেকর্ড রাখুন</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ════════════════════ END HISTORY ════════════════════ -->
+
+
 <!-- ════════════ BOTTOM NAVIGATION ════════════ -->
-<nav class="bottom-nav">
+<nav class="bottom-nav" id="main-nav">
     <div class="flex justify-around py-2 px-2">
         <button onclick="showPage('home')" id="nav-home" class="nav-item active flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
             <i class="fa-solid fa-house text-xl"></i>
@@ -989,8 +1368,11 @@
             <i class="fa-solid fa-droplet text-xl"></i>
             <span class="text-[10px] font-bold">রক্ত চাই</span>
         </button>
-        <button class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
-            <i class="fa-solid fa-comment-dots text-xl"></i>
+        <button onclick="showPage('chat')" id="nav-chat" class="nav-item relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+            <span class="relative">
+                <i class="fa-solid fa-comment-dots text-xl"></i>
+                <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center text-[9px] text-white font-black" style="background:var(--red-primary);">৩</span>
+            </span>
             <span class="text-[10px] font-bold">চ্যাট</span>
         </button>
         <button onclick="showPage('profile')" id="nav-profile" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
@@ -1002,11 +1384,32 @@
 
 
 <script>
-    /* ─── Page Switching ─── */
-    function showPage(page) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.getElementById('page-' + page).classList.add('active');
+    /* ══════════════════════════════════════
+       PAGE ROUTING
+    ══════════════════════════════════════ */
+    const NAV_HIDDEN = ['chatwindow','history'];
 
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => {
+            p.classList.remove('active');
+            p.style.display = 'none';
+        });
+
+        const target = document.getElementById('page-' + page);
+        target.classList.add('active');
+
+        // Chat window uses flex layout
+        if (page === 'chatwindow') {
+            target.style.display = 'flex';
+        } else {
+            target.style.display = 'block';
+        }
+
+        // Hide bottom nav for sub-pages
+        const nav = document.getElementById('main-nav');
+        nav.style.display = NAV_HIDDEN.includes(page) ? 'none' : 'block';
+
+        // Update nav highlight
         document.querySelectorAll('.nav-item').forEach(b => {
             b.classList.remove('active');
             b.style.color = '#9ca3af';
@@ -1017,7 +1420,80 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ─── Blood Group Filter (Search) ─── */
+    /* ══════════════════════════════════════
+       OPEN CHAT WINDOW
+    ══════════════════════════════════════ */
+    function openChat(name, blood, initial, gradient) {
+        document.getElementById('cw-name').textContent    = name;
+        document.getElementById('cw-blood').textContent   = blood;
+        document.getElementById('cw-avatar').textContent  = initial;
+        document.getElementById('cw-mini-avatar').textContent = initial;
+        document.getElementById('cw-avatar').style.background     = gradient;
+        document.getElementById('cw-mini-avatar').style.background = gradient;
+        showPage('chatwindow');
+        setTimeout(() => {
+            const b = document.getElementById('chat-bottom');
+            if (b) b.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+
+    /* ══════════════════════════════════════
+       SEND MESSAGE
+    ══════════════════════════════════════ */
+    function sendMsg() {
+        const input = document.getElementById('msg-input');
+        const text  = input.value.trim();
+        if (!text) return;
+
+        const container = document.getElementById('chat-messages');
+        const now = new Date();
+        const timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'flex items-end justify-end gap-2 slide-up';
+        msgDiv.innerHTML = `
+            <div class="max-w-[72%]">
+                <div class="rounded-2xl rounded-br-sm px-4 py-2.5 shadow-sm blood-gradient">
+                    <p class="text-sm text-white">${text}</p>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1 mr-1 text-right">${timeStr} ✓</p>
+            </div>`;
+        container.insertBefore(msgDiv, document.getElementById('chat-bottom'));
+        input.value = '';
+
+        // Scroll to bottom
+        setTimeout(() => document.getElementById('chat-bottom').scrollIntoView({ behavior:'smooth' }), 60);
+
+        // Fake reply after 1.5s
+        setTimeout(() => {
+            const replies = [
+                'ঠিক আছে ভাই, ইনশাআল্লাহ 🙏',
+                'আলহামদুলিল্লাহ, আসছি।',
+                'ওকে, হাসপাতালের নম্বরটা দিন।',
+                'জাজাকাল্লাহ খায়ের।',
+            ];
+            const reply = replies[Math.floor(Math.random() * replies.length)];
+            const avatarBg = document.getElementById('cw-avatar').style.background;
+            const initial  = document.getElementById('cw-mini-avatar').textContent;
+
+            const replyDiv = document.createElement('div');
+            replyDiv.className = 'flex items-end gap-2 slide-up';
+            replyDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-white text-xs flex-shrink-0" style="background:${avatarBg};">${initial}</div>
+                <div class="max-w-[72%]">
+                    <div class="rounded-2xl rounded-bl-sm px-4 py-2.5 shadow-sm" style="background:white;">
+                        <p class="text-sm text-gray-700">${reply}</p>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-1 ml-1">এখন</p>
+                </div>`;
+            container.insertBefore(replyDiv, document.getElementById('chat-bottom'));
+            setTimeout(() => document.getElementById('chat-bottom').scrollIntoView({ behavior:'smooth' }), 60);
+        }, 1500);
+    }
+
+    /* ══════════════════════════════════════
+       BLOOD GROUP FILTER (Search)
+    ══════════════════════════════════════ */
     function filterBlood(btn, type) {
         document.querySelectorAll('#blood-chips .chip').forEach(c => c.classList.remove('active'));
         btn.classList.add('active');
@@ -1031,46 +1507,55 @@
         document.getElementById('result-count').textContent = count + ' জন';
     }
 
-    /* ─── Blood Group Select (Request Form) ─── */
-    function selectBloodGroup(btn, val) {
+    /* ══════════════════════════════════════
+       BLOOD GROUP SELECT (Request Form)
+    ══════════════════════════════════════ */
+    function selectBloodGroup(btn) {
         document.querySelectorAll('#req-blood-group .req-blood-btn').forEach(b => {
-            b.style.background = '';
-            b.style.color = '#888';
-            b.style.borderColor = '#eee';
+            b.style.background = ''; b.style.color = '#888'; b.style.borderColor = '#eee';
         });
-        btn.style.background = 'var(--red-primary)';
-        btn.style.color = 'white';
-        btn.style.borderColor = 'var(--red-primary)';
+        btn.style.background   = 'var(--red-primary)';
+        btn.style.color        = 'white';
+        btn.style.borderColor  = 'var(--red-primary)';
     }
 
-    /* ─── Blood Group Select (Profile) ─── */
-    function selectProfileBlood(btn, val) {
+    /* ══════════════════════════════════════
+       BLOOD GROUP SELECT (Profile)
+    ══════════════════════════════════════ */
+    function selectProfileBlood(btn) {
         document.querySelectorAll('#profile-blood-group .profile-bg-btn').forEach(b => {
-            b.style.background = '';
-            b.style.color = '#888';
-            b.style.borderColor = '#eee';
-            b.textContent = b.textContent.replace(' ✓','');
+            b.style.background = ''; b.style.color = '#888'; b.style.borderColor = '#eee';
         });
         btn.style.borderColor = 'var(--red-primary)';
-        btn.style.color = 'var(--red-primary)';
+        btn.style.color       = 'var(--red-primary)';
     }
 
-    /* ─── SOS Button ─── */
+    /* ══════════════════════════════════════
+       SOS
+    ══════════════════════════════════════ */
     function sendSOS() {
         const btn = document.getElementById('sos-btn');
-        btn.style.transform = 'scale(0.92)';
+        btn.style.transform = 'scale(0.9)';
         setTimeout(() => btn.style.transform = '', 150);
         const toast = document.getElementById('sos-toast');
         toast.classList.remove('hidden');
         setTimeout(() => toast.classList.add('hidden'), 4000);
     }
 
-    /* ─── Submit Request ─── */
+    /* ══════════════════════════════════════
+       SUBMIT BLOOD REQUEST
+    ══════════════════════════════════════ */
     function submitRequest() {
-        alert('✅ আপনার রক্তের অনুরোধ সফলভাবে পাঠানো হয়েছে!\nআশেপাশের দাতারা শীঘ্রই যোগাযোগ করবেন।');
+        const t = document.createElement('div');
+        t.className = 'fixed top-16 left-1/2 -translate-x-1/2 z-50 text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-xl slide-up blood-gradient';
+        t.innerHTML = '<i class="fa-solid fa-check mr-2"></i>অনুরোধ সফলভাবে পাঠানো হয়েছে!';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
     }
 
-    /* ─── Profile Edit Toggle ─── */
+    /* ══════════════════════════════════════
+       PROFILE EDIT TOGGLE
+    ══════════════════════════════════════ */
     function toggleEdit() {
         const form = document.getElementById('edit-form');
         const btn  = document.getElementById('edit-btn');
@@ -1083,15 +1568,27 @@
         }
     }
 
-    /* ─── Save Profile ─── */
+    /* ══════════════════════════════════════
+       SAVE PROFILE
+    ══════════════════════════════════════ */
     function saveProfile() {
         toggleEdit();
-        const toast = document.createElement('div');
-        toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg slide-up';
-        toast.textContent = '✓ প্রোফাইল আপডেট হয়েছে!';
-        document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 2500);
+        const t = document.createElement('div');
+        t.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg slide-up';
+        t.textContent = '✓ প্রোফাইল আপডেট হয়েছে!';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2500);
     }
+
+    /* ══════════════════════════════════════
+       WIRE HOME QUICK ACTION BUTTONS
+    ══════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+        // Make all pages visible initially (display handled by showPage)
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+        document.getElementById('page-home').style.display = 'block';
+        document.getElementById('page-home').classList.add('active');
+    });
 </script>
 
 </body>
