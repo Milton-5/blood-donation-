@@ -589,6 +589,391 @@
 <!-- ════════════════════ END SEARCH ════════════════════ -->
 
 
+<!-- ════════════════════ রক্ত চাই PAGE ════════════════════ -->
+<div id="page-blood" class="page">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto py-3 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--red-soft);">
+                <i class="fa-solid fa-droplet text-lg heartbeat" style="color:var(--red-primary);"></i>
+            </div>
+            <div>
+                <h2 class="text-lg font-black leading-none" style="color:var(--red-dark);">রক্তের অনুরোধ করুন</h2>
+                <p class="text-[11px] text-gray-400">Request Blood — জরুরি হলে SOS পাঠান</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- SOS Banner -->
+    <div class="w-11/12 mx-auto mt-4 slide-up">
+        <div class="blood-gradient rounded-3xl p-5 text-white relative overflow-hidden">
+            <div class="deco-circle w-36 h-36" style="top:-30px;right:-20px;"></div>
+            <div class="deco-circle w-20 h-20" style="bottom:-10px;right:60px;"></div>
+            <div class="relative z-10 flex items-center justify-between">
+                <div>
+                    <p class="text-xs opacity-70 mb-1">জরুরি প্রয়োজনে</p>
+                    <h3 class="text-2xl font-black leading-tight">SOS পাঠান</h3>
+                    <p class="text-sm opacity-75 mt-1">কাছের সব সক্রিয় দাতাকে<br>তাৎক্ষণিক নোটিফিকেশন যাবে</p>
+                </div>
+                <button id="sos-btn" onclick="sendSOS()" class="w-20 h-20 rounded-full flex flex-col items-center justify-center font-black text-lg border-4 border-white/40 flex-shrink-0" style="background:rgba(255,255,255,0.2); transition:transform 0.15s;">
+                    <i class="fa-solid fa-tower-broadcast text-2xl"></i>
+                    <span class="text-[10px] mt-0.5">SOS</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOS Sent Toast (hidden) -->
+    <div id="sos-toast" class="hidden w-11/12 mx-auto mt-3">
+        <div class="bg-green-50 border-2 border-green-200 rounded-2xl p-3 flex items-center gap-3 slide-up">
+            <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-check text-green-600 text-sm"></i>
+            </div>
+            <div>
+                <p class="font-bold text-sm text-green-800">SOS পাঠানো হয়েছে!</p>
+                <p class="text-xs text-green-600">আশেপাশের ১৪ জন দাতাকে নোটিফিকেশন গেছে।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="w-11/12 mx-auto mt-5 flex items-center gap-3">
+        <div class="flex-1 h-px bg-gray-200"></div>
+        <p class="text-xs font-bold text-gray-400 px-2">অথবা ফর্ম পূরণ করুন</p>
+        <div class="flex-1 h-px bg-gray-200"></div>
+    </div>
+
+    <!-- Request Form -->
+    <div class="w-11/12 mx-auto mt-4 mb-6">
+        <div class="bg-white rounded-3xl p-5 shadow-sm" style="border:2px solid var(--red-border);">
+
+            <!-- Patient Name -->
+            <div class="mb-4">
+                <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                    <i class="fa-solid fa-user-injured mr-1.5 text-xs" style="color:var(--red-primary);"></i>রোগীর নাম
+                </label>
+                <input type="text" placeholder="রোগীর পুরো নাম লিখুন" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none" style="border-color:#eee; background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+            </div>
+
+            <!-- Blood Group -->
+            <div class="mb-4">
+                <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                    <i class="fa-solid fa-droplet mr-1.5 text-xs" style="color:var(--red-primary);"></i>প্রয়োজনীয় রক্তের গ্রুপ
+                </label>
+                <div class="grid grid-cols-4 gap-2" id="req-blood-group">
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'A+')">A+</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'A-')">A−</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'B+')">B+</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'B-')">B−</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'O+')">O+</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'O-')">O−</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'AB+')">AB+</button>
+                    <button class="req-blood-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectBloodGroup(this,'AB-')">AB−</button>
+                </div>
+            </div>
+
+            <!-- Bags + Urgency row -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                        <i class="fa-solid fa-bag-shopping mr-1 text-xs" style="color:var(--red-primary);"></i>ব্যাগের সংখ্যা
+                    </label>
+                    <select class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none bg-white" style="border-color:#eee;">
+                        <option>১ ব্যাগ</option>
+                        <option>২ ব্যাগ</option>
+                        <option>৩ ব্যাগ</option>
+                        <option>৪+ ব্যাগ</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                        <i class="fa-solid fa-clock mr-1 text-xs" style="color:var(--red-primary);"></i>জরুরিত্ব
+                    </label>
+                    <select class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none bg-white" style="border-color:#eee;">
+                        <option>⚡ এখনই</option>
+                        <option>আজকের মধ্যে</option>
+                        <option>২৪ ঘণ্টার মধ্যে</option>
+                        <option>৩ দিনের মধ্যে</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Hospital -->
+            <div class="mb-4">
+                <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                    <i class="fa-solid fa-hospital mr-1.5 text-xs" style="color:var(--red-primary);"></i>হাসপাতালের নাম ও ঠিকানা
+                </label>
+                <input type="text" placeholder="যেমন: ঢাকা মেডিকেল কলেজ, শাহবাগ" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none mb-2" style="border-color:#eee;background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+                <input type="text" placeholder="ওয়ার্ড / কেবিন / বেড নম্বর (ঐচ্ছিক)" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none" style="border-color:#eee;background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+            </div>
+
+            <!-- Contact -->
+            <div class="mb-4">
+                <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                    <i class="fa-solid fa-phone mr-1.5 text-xs" style="color:var(--red-primary);"></i>যোগাযোগের নম্বর
+                </label>
+                <input type="tel" placeholder="০১XXXXXXXXX" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none" style="border-color:#eee;background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+            </div>
+
+            <!-- Note -->
+            <div class="mb-5">
+                <label class="text-sm font-bold block mb-1.5" style="color:var(--red-dark);">
+                    <i class="fa-solid fa-note-sticky mr-1.5 text-xs" style="color:var(--red-primary);"></i>অতিরিক্ত তথ্য (ঐচ্ছিক)
+                </label>
+                <textarea rows="3" placeholder="যেকোনো জরুরি তথ্য লিখুন..." class="w-full rounded-2xl px-4 py-2.5 text-sm border-2 outline-none resize-none" style="border-color:#eee;background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button onclick="submitRequest()" class="w-full py-3.5 rounded-full text-white font-black text-base flex items-center justify-center gap-2 blood-gradient" style="box-shadow:0 4px 20px rgba(196,30,58,0.35);">
+                <i class="fa-solid fa-paper-plane"></i>
+                অনুরোধ পাঠান
+            </button>
+        </div>
+
+        <!-- Active Requests -->
+        <div class="mt-5">
+            <h3 class="font-bold text-base mb-3" style="color:var(--red-dark);">
+                <i class="fa-solid fa-list-check mr-1.5 text-sm" style="color:var(--red-primary);"></i>আমার পূর্ববর্তী অনুরোধ
+            </h3>
+            <div class="space-y-3">
+                <div class="bg-white rounded-2xl p-4 shadow-sm slide-up" style="border-left:4px solid var(--red-primary);">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-black text-sm text-white px-2.5 py-0.5 rounded-lg" style="background:var(--red-primary);">B+</span>
+                                <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full font-bold">প্রক্রিয়াধীন</span>
+                            </div>
+                            <p class="text-sm font-semibold" style="color:#222;">ঢাকা মেডিকেল · ২ ব্যাগ</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5">১৮ মে ২০২৫ · ৩ জন সাড়া দিয়েছেন</p>
+                        </div>
+                        <button class="text-xs font-bold px-3 py-1.5 rounded-full border-2" style="color:var(--red-primary);border-color:var(--red-primary);">বিস্তারিত</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm slide-up" style="border-left:4px solid #22c55e; animation-delay:0.08s;">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-black text-sm text-white px-2.5 py-0.5 rounded-lg" style="background:var(--red-primary);">B+</span>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-bold">✓ সম্পন্ন</span>
+                            </div>
+                            <p class="text-sm font-semibold" style="color:#222;">স্কয়ার হাসপাতাল · ১ ব্যাগ</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5">২ মার্চ ২০২৫ · সফলভাবে পাওয়া গেছে</p>
+                        </div>
+                        <button class="text-xs font-bold px-3 py-1.5 rounded-full border-2" style="color:#22c55e;border-color:#22c55e;">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ════════════════════ END রক্ত চাই ════════════════════ -->
+
+
+<!-- ════════════════════ PROFILE PAGE ════════════════════ -->
+<div id="page-profile" class="page">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-droplet heartbeat text-2xl" style="color:var(--red-primary);"></i>
+                <h2 class="text-lg font-black" style="color:var(--red-dark);">আমার প্রোফাইল</h2>
+            </div>
+            <button onclick="toggleEdit()" id="edit-btn" class="text-sm font-bold flex items-center gap-1.5 px-4 py-1.5 rounded-full border-2" style="color:var(--red-primary);border-color:var(--red-primary);">
+                <i class="fa-solid fa-pen-to-square text-xs"></i> এডিট
+            </button>
+        </div>
+    </header>
+
+    <!-- Profile Hero -->
+    <div class="w-11/12 mx-auto mt-4 slide-up">
+        <div class="blood-gradient rounded-3xl p-5 text-white relative overflow-hidden">
+            <div class="deco-circle w-40 h-40" style="top:-40px;right:-30px;"></div>
+            <div class="deco-circle w-24 h-24" style="bottom:-15px;right:50px;"></div>
+            <div class="relative z-10 flex items-center gap-4">
+                <!-- Avatar -->
+                <div class="relative flex-shrink-0">
+                    <div class="w-20 h-20 rounded-full flex items-center justify-center font-black text-3xl border-4 border-white/40" style="background:rgba(255,255,255,0.2);">রা</div>
+                    <button class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                        <i class="fa-solid fa-camera text-[10px]" style="color:var(--red-primary);"></i>
+                    </button>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-xl font-black">রহিম আহমেদ</h3>
+                    <p class="text-sm opacity-75 flex items-center gap-1 mt-0.5">
+                        <i class="fa-solid fa-phone text-xs"></i>০১৭১২-৩৪৫৬৭৮
+                    </p>
+                    <p class="text-sm opacity-75 flex items-center gap-1">
+                        <i class="fa-solid fa-envelope text-xs"></i>rahim@email.com
+                    </p>
+                </div>
+                <!-- Blood Badge -->
+                <div class="text-center flex-shrink-0">
+                    <div class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center border-2 border-white/40" style="background:rgba(255,255,255,0.18);">
+                        <span class="text-xl font-black leading-none">B+</span>
+                        <span class="text-[9px] opacity-65">GROUP</span>
+                    </div>
+                    <span class="text-[10px] bg-green-400/25 text-green-200 px-2 py-0.5 rounded-full border border-green-400/35 font-bold mt-1.5 inline-block">● Active</span>
+                </div>
+            </div>
+
+            <!-- Donation stats -->
+            <div class="mt-4 pt-4 border-t border-white/20 grid grid-cols-3 gap-2 relative z-10 text-center">
+                <div>
+                    <p class="text-xl font-black">৭</p>
+                    <p class="text-[10px] opacity-65">মোট দান</p>
+                </div>
+                <div>
+                    <p class="text-xl font-black">১৫ ফেব</p>
+                    <p class="text-[10px] opacity-65">শেষ দান</p>
+                </div>
+                <div>
+                    <p class="text-xl font-black">১৫ মে</p>
+                    <p class="text-[10px] opacity-65">পরবর্তী দান</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Availability Toggle -->
+    <div class="w-11/12 mx-auto mt-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between" style="border:2px solid var(--red-border);">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--red-soft);">
+                    <i class="fa-solid fa-circle-check text-lg" style="color:var(--red-primary);"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm" style="color:var(--red-dark);">রক্তদানে প্রস্তুত আছি</p>
+                    <p class="text-[11px] text-gray-400">বন্ধ করলে কেউ খুঁজে পাবে না</p>
+                </div>
+            </div>
+            <input type="checkbox" checked class="toggle" style="--tglbg:var(--red-primary);">
+        </div>
+    </div>
+
+    <!-- Edit Form (hidden by default) -->
+    <div id="edit-form" class="hidden w-11/12 mx-auto mt-4 slide-up">
+        <div class="bg-white rounded-3xl p-5 shadow-sm" style="border:2px solid var(--red-border);">
+            <h4 class="font-bold text-base mb-4 flex items-center gap-2" style="color:var(--red-dark);">
+                <i class="fa-solid fa-pen-to-square text-sm" style="color:var(--red-primary);"></i>তথ্য আপডেট করুন
+            </h4>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-gray-500 block mb-1">পুরো নাম</label>
+                    <input type="text" value="রহিম আহমেদ" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none" style="border-color:var(--red-primary);background:#fafafa;">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 block mb-1">ফোন নম্বর</label>
+                    <input type="tel" value="01712345678" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none" style="border-color:#eee;background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 block mb-1">ইমেইল</label>
+                    <input type="email" value="rahim@email.com" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none" style="border-color:#eee;background:#fafafa;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 block mb-1.5">রক্তের গ্রুপ</label>
+                    <div class="grid grid-cols-4 gap-2" id="profile-blood-group">
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'A+')">A+</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'A-')">A−</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'B+')">B+ ✓</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:var(--red-primary);color:var(--red-primary);" onclick="selectProfileBlood(this,'B-')">B−</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'O+')">O+</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'O-')">O−</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'AB+')">AB+</button>
+                        <button class="profile-bg-btn py-2 rounded-xl text-sm font-black border-2 transition-all" style="border-color:#eee;color:#888;" onclick="selectProfileBlood(this,'AB-')">AB−</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 block mb-1">বর্তমান ঠিকানা / এলাকা</label>
+                    <select class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none bg-white" style="border-color:#eee;">
+                        <option selected>মিরপুর, ঢাকা</option>
+                        <option>মোহাম্মদপুর</option>
+                        <option>গুলশান</option>
+                        <option>ধানমন্ডি</option>
+                        <option>উত্তরা</option>
+                        <option>রামপুরা</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 block mb-1">শেষ রক্তদানের তারিখ</label>
+                    <input type="date" value="2025-02-15" class="w-full rounded-full px-4 py-2.5 text-sm border-2 outline-none bg-white" style="border-color:#eee;" onfocus="this.style.borderColor='var(--red-primary)'" onblur="this.style.borderColor='#eee'">
+                </div>
+            </div>
+
+            <!-- Privacy -->
+            <div class="mt-4 pt-4 border-t" style="border-color:var(--red-border);">
+                <p class="text-xs font-bold text-gray-500 mb-3">
+                    <i class="fa-solid fa-shield-halved mr-1" style="color:var(--red-primary);"></i>প্রাইভেসি সেটিং
+                </p>
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-gray-600">ফোন নম্বর দেখাবে</label>
+                        <input type="checkbox" checked class="toggle toggle-sm" style="--tglbg:var(--red-primary);">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-gray-600">ঠিকানা দেখাবে</label>
+                        <input type="checkbox" checked class="toggle toggle-sm" style="--tglbg:var(--red-primary);">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-gray-600">WhatsApp নম্বর দেখাবে</label>
+                        <input type="checkbox" class="toggle toggle-sm" style="--tglbg:var(--red-primary);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <button onclick="saveProfile()" class="w-full mt-5 py-3.5 rounded-full text-white font-black text-sm blood-gradient flex items-center justify-center gap-2" style="box-shadow:0 4px 16px rgba(196,30,58,0.3);">
+                <i class="fa-solid fa-floppy-disk"></i> পরিবর্তন সংরক্ষণ করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- Donation History -->
+    <div class="w-11/12 mx-auto mt-4">
+        <h3 class="font-bold text-base mb-3 flex items-center gap-2" style="color:var(--red-dark);">
+            <i class="fa-solid fa-clock-rotate-left text-sm" style="color:var(--red-primary);"></i>রক্তদানের ইতিহাস
+        </h3>
+        <div class="space-y-3">
+            <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border);">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-primary);">B+</div>
+                <div class="flex-1">
+                    <p class="text-sm font-bold" style="color:#1a1a1a;">ঢাকা মেডিকেল কলেজ</p>
+                    <p class="text-[11px] text-gray-400">১৫ ফেব্রুয়ারি ২০২৫</p>
+                </div>
+                <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.07s;">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-dark);">B+</div>
+                <div class="flex-1">
+                    <p class="text-sm font-bold" style="color:#1a1a1a;">স্কয়ার হাসপাতাল</p>
+                    <p class="text-[11px] text-gray-400">৩ নভেম্বর ২০২৪</p>
+                </div>
+                <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm slide-up flex items-center gap-3" style="border:1.5px solid var(--red-border); animation-delay:0.14s;">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-black text-sm text-white" style="background:var(--red-chili);">B+</div>
+                <div class="flex-1">
+                    <p class="text-sm font-bold" style="color:#1a1a1a;">ইউনাইটেড হাসপাতাল</p>
+                    <p class="text-[11px] text-gray-400">২০ জুলাই ২০২৪</p>
+                </div>
+                <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold">✓ সম্পন্ন</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="w-11/12 mx-auto mt-5 mb-6">
+        <button class="w-full py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 border-2" style="color:var(--red-primary);border-color:var(--red-border);background:white;">
+            <i class="fa-solid fa-right-from-bracket"></i> লগআউট করুন
+        </button>
+    </div>
+
+</div>
+<!-- ════════════════════ END PROFILE ════════════════════ -->
+
+
 <!-- ════════════ BOTTOM NAVIGATION ════════════ -->
 <nav class="bottom-nav">
     <div class="flex justify-around py-2 px-2">
@@ -600,7 +985,7 @@
             <i class="fa-solid fa-magnifying-glass text-xl"></i>
             <span class="text-[10px] font-bold">খুঁজুন</span>
         </button>
-        <button class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+        <button onclick="showPage('blood')" id="nav-blood" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
             <i class="fa-solid fa-droplet text-xl"></i>
             <span class="text-[10px] font-bold">রক্ত চাই</span>
         </button>
@@ -608,7 +993,7 @@
             <i class="fa-solid fa-comment-dots text-xl"></i>
             <span class="text-[10px] font-bold">চ্যাট</span>
         </button>
-        <button class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+        <button onclick="showPage('profile')" id="nav-profile" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
             <i class="fa-solid fa-user text-xl"></i>
             <span class="text-[10px] font-bold">প্রোফাইল</span>
         </button>
@@ -632,11 +1017,10 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ─── Blood Group Filter ─── */
+    /* ─── Blood Group Filter (Search) ─── */
     function filterBlood(btn, type) {
         document.querySelectorAll('#blood-chips .chip').forEach(c => c.classList.remove('active'));
         btn.classList.add('active');
-
         const cards = document.querySelectorAll('#donor-list > div');
         let count = 0;
         cards.forEach(card => {
@@ -645,6 +1029,68 @@
             if (show) count++;
         });
         document.getElementById('result-count').textContent = count + ' জন';
+    }
+
+    /* ─── Blood Group Select (Request Form) ─── */
+    function selectBloodGroup(btn, val) {
+        document.querySelectorAll('#req-blood-group .req-blood-btn').forEach(b => {
+            b.style.background = '';
+            b.style.color = '#888';
+            b.style.borderColor = '#eee';
+        });
+        btn.style.background = 'var(--red-primary)';
+        btn.style.color = 'white';
+        btn.style.borderColor = 'var(--red-primary)';
+    }
+
+    /* ─── Blood Group Select (Profile) ─── */
+    function selectProfileBlood(btn, val) {
+        document.querySelectorAll('#profile-blood-group .profile-bg-btn').forEach(b => {
+            b.style.background = '';
+            b.style.color = '#888';
+            b.style.borderColor = '#eee';
+            b.textContent = b.textContent.replace(' ✓','');
+        });
+        btn.style.borderColor = 'var(--red-primary)';
+        btn.style.color = 'var(--red-primary)';
+    }
+
+    /* ─── SOS Button ─── */
+    function sendSOS() {
+        const btn = document.getElementById('sos-btn');
+        btn.style.transform = 'scale(0.92)';
+        setTimeout(() => btn.style.transform = '', 150);
+        const toast = document.getElementById('sos-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    /* ─── Submit Request ─── */
+    function submitRequest() {
+        alert('✅ আপনার রক্তের অনুরোধ সফলভাবে পাঠানো হয়েছে!\nআশেপাশের দাতারা শীঘ্রই যোগাযোগ করবেন।');
+    }
+
+    /* ─── Profile Edit Toggle ─── */
+    function toggleEdit() {
+        const form = document.getElementById('edit-form');
+        const btn  = document.getElementById('edit-btn');
+        if (form.classList.contains('hidden')) {
+            form.classList.remove('hidden');
+            btn.innerHTML = '<i class="fa-solid fa-xmark text-xs"></i> বাতিল';
+        } else {
+            form.classList.add('hidden');
+            btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-xs"></i> এডিট';
+        }
+    }
+
+    /* ─── Save Profile ─── */
+    function saveProfile() {
+        toggleEdit();
+        const toast = document.createElement('div');
+        toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-green-600 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg slide-up';
+        toast.textContent = '✓ প্রোফাইল আপডেট হয়েছে!';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
     }
 </script>
 
