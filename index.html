@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রক্তবন্ধন | Blood Donation</title>
+
+    <!-- DaisyUI & Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * { font-family: "Hind Siliguri", "Outfit", sans-serif; }
+
+        :root {
+            --red-primary: #C41E3A;
+            --red-dark:    #8B0000;
+            --red-chili:   #DC143C;
+            --red-soft:    #FFF5F5;
+            --red-border:  #FFE4E4;
+        }
+
+        /* ---- Animations ---- */
+        @keyframes heartbeat {
+            0%,100%{ transform:scale(1); }
+            14%    { transform:scale(1.18); }
+            28%    { transform:scale(1); }
+            42%    { transform:scale(1.12); }
+            56%    { transform:scale(1); }
+        }
+        @keyframes pulse-ring {
+            0%  { transform:scale(1); opacity:1; }
+            70% { transform:scale(1.5); opacity:0; }
+            100%{ transform:scale(1.5); opacity:0; }
+        }
+        @keyframes slideUp {
+            from{ opacity:0; transform:translateY(18px); }
+            to  { opacity:1; transform:translateY(0); }
+        }
+        @keyframes fadeIn {
+            from{ opacity:0; }
+            to  { opacity:1; }
+        }
+
+        .heartbeat  { animation: heartbeat 1.6s ease infinite; }
+        .pulse-dot  { animation: pulse-ring 1.5s ease-out infinite; }
+        .slide-up   { animation: slideUp 0.4s ease both; }
+
+        /* ---- Layout ---- */
+        body { background: var(--red-soft); }
+
+        .page       { display:none; }
+        .page.active{ display:block; }
+
+        /* ---- Blood gradient ---- */
+        .blood-gradient {
+            background: linear-gradient(140deg, #6B0000 0%, var(--red-dark) 35%, var(--red-primary) 70%, var(--red-chili) 100%);
+        }
+
+        /* ---- Cards ---- */
+        .donor-card {
+            border-left: 4px solid var(--red-primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .donor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196,30,58,0.14);
+        }
+        .action-card {
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(196,30,58,0.13);
+        }
+
+        /* ---- Filter chips ---- */
+        .chip {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1.5px solid #ddd;
+            color: #666;
+            background: white;
+        }
+        .chip.active {
+            background: var(--red-primary);
+            border-color: var(--red-primary);
+            color: white;
+        }
+
+        /* ---- Status badges ---- */
+        .badge-active   { background:#dcfce7; color:#166534; }
+        .badge-inactive { background:#fee2e2; color:#991b1b; }
+
+        /* ---- Nav ---- */
+        .nav-item       { color:#9ca3af; transition:color 0.2s; }
+        .nav-item.active{ color: var(--red-primary); }
+
+        /* ---- Bottom nav fixed ---- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; max-width: 28rem;
+            background: white;
+            border-top: 2px solid var(--red-border);
+            z-index: 50;
+        }
+
+        /* ---- Decorative circles ---- */
+        .deco-circle {
+            position: absolute;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.08);
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen max-w-md mx-auto pb-24">
+
+<!-- ════════════════════ HOME PAGE ════════════════════ -->
+<div id="page-home" class="page active">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="heartbeat text-3xl" style="color:var(--red-primary);">
+                    <i class="fa-solid fa-droplet"></i>
+                </span>
+                <div>
+                    <h1 class="text-xl font-black leading-none" style="color:var(--red-dark);">রক্তবন্ধন</h1>
+                    <p class="text-[11px] font-semibold tracking-wide" style="color:var(--red-primary);">BLOOD DONATION NETWORK</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- Bell -->
+                <button class="relative w-10 h-10 flex items-center justify-center rounded-full" style="background:var(--red-soft);">
+                    <i class="fa-solid fa-bell text-lg" style="color:var(--red-dark);"></i>
+                    <span class="pulse-dot absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background:var(--red-primary);"></span>
+                </button>
+                <!-- Avatar -->
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-white text-sm" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark)); border:2px solid var(--red-primary);">
+                    রা
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Card -->
+    <div class="w-11/12 mx-auto mt-4 slide-up">
+        <div class="blood-gradient rounded-3xl p-5 text-white relative overflow-hidden">
+            <!-- Decorative circles -->
+            <div class="deco-circle w-44 h-44" style="top:-40px;right:-30px;"></div>
+            <div class="deco-circle w-28 h-28" style="bottom:-20px;right:60px;"></div>
+            <div class="deco-circle w-16 h-16" style="top:30px;right:140px;background:rgba(255,255,255,0.05);"></div>
+
+            <div class="flex justify-between items-start relative z-10">
+                <div>
+                    <p class="text-xs opacity-75 mb-0.5">স্বাগতম,</p>
+                    <h2 class="text-2xl font-black">রহিম আহমেদ</h2>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-xs bg-white/15 backdrop-blur px-3 py-1 rounded-full border border-white/20">
+                            <i class="fa-solid fa-location-dot mr-1 text-xs"></i>মিরপুর, ঢাকা
+                        </span>
+                    </div>
+                </div>
+                <!-- Blood type badge -->
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-2xl flex flex-col items-center justify-center" style="background:rgba(255,255,255,0.18);border:2px solid rgba(255,255,255,0.35);">
+                        <span class="text-2xl font-black leading-none">B+</span>
+                        <span class="text-[9px] opacity-70 mt-0.5">BLOOD</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom row -->
+            <div class="mt-4 pt-4 border-t border-white/20 grid grid-cols-3 gap-2 relative z-10">
+                <div>
+                    <p class="text-[10px] opacity-65">শেষ রক্তদান</p>
+                    <p class="font-bold text-sm">১৫ ফেব ২০২৫</p>
+                </div>
+                <div>
+                    <p class="text-[10px] opacity-65">পরবর্তী তারিখ</p>
+                    <p class="font-bold text-sm">১৫ মে ২০২৫</p>
+                </div>
+                <div class="flex items-center justify-end">
+                    <span class="text-xs bg-green-400/25 text-green-200 px-3 py-1.5 rounded-full border border-green-400/35 font-semibold">
+                        <i class="fa-solid fa-circle text-[8px] mr-1"></i>Active
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="w-11/12 mx-auto mt-4 grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-3 text-center shadow-sm slide-up" style="animation-delay:0.05s; border:1.5px solid var(--red-border);">
+            <p class="text-2xl font-black" style="color:var(--red-primary);">১২৪৩</p>
+            <p class="text-[11px] text-gray-400 mt-0.5 font-semibold">মোট দাতা</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3 text-center shadow-sm slide-up" style="animation-delay:0.1s; border:1.5px solid var(--red-border);">
+            <p class="text-2xl font-black" style="color:var(--red-primary);">৮৬৭</p>
+            <p class="text-[11px] text-gray-400 mt-0.5 font-semibold">সক্রিয় দাতা</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3 text-center shadow-sm slide-up" style="animation-delay:0.15s; border:1.5px solid var(--red-border);">
+            <p class="text-2xl font-black" style="color:var(--red-primary);">২৪</p>
+            <p class="text-[11px] text-gray-400 mt-0.5 font-semibold">জরুরি অনুরোধ</p>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="w-11/12 mx-auto mt-5">
+        <h3 class="font-bold text-lg mb-3" style="color:var(--red-dark);">কী করতে চান?</h3>
+        <div class="grid grid-cols-2 gap-3">
+
+            <button onclick="showPage('search')" class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:var(--red-soft); color:var(--red-primary);">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm leading-tight" style="color:var(--red-dark);">রক্তদাতা খুঁজুন</p>
+                    <p class="text-[11px] text-gray-400 mt-0.5">গ্রুপ ও এলাকা অনুযায়ী</p>
+                </div>
+            </button>
+
+            <button class="action-card blood-gradient rounded-2xl p-4 flex items-center gap-3 shadow-sm border-0 text-white text-left">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:rgba(255,255,255,0.2);">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm leading-tight">জরুরি রক্ত চাই</p>
+                    <p class="text-[11px] opacity-70 mt-0.5">SOS পাঠান এখনই</p>
+                </div>
+            </button>
+
+            <button class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:var(--red-soft); color:var(--red-primary);">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm leading-tight" style="color:var(--red-dark);">দানের ইতিহাস</p>
+                    <p class="text-[11px] text-gray-400 mt-0.5">আগের রেকর্ড দেখুন</p>
+                </div>
+            </button>
+
+            <button class="action-card bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm border-2 text-left" style="border-color:var(--red-border);">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style="background:var(--red-soft); color:var(--red-primary);">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm leading-tight" style="color:var(--red-dark);">প্রোফাইল</p>
+                    <p class="text-[11px] text-gray-400 mt-0.5">তথ্য আপডেট করুন</p>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Emergency Requests -->
+    <div class="w-11/12 mx-auto mt-5 mb-4">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="font-bold text-lg" style="color:var(--red-dark);">জরুরি অনুরোধ</h3>
+            <button class="text-sm font-bold" style="color:var(--red-primary);">সব দেখুন →</button>
+        </div>
+
+        <div class="space-y-3">
+            <!-- Emergency 1 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm" style="border-left:4px solid var(--red-primary);">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="font-black text-xl px-3 py-1 rounded-xl text-white" style="background:var(--red-primary);">O−</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <p class="font-bold text-sm" style="color:#222;">ঢাকা মেডিকেল কলেজ</p>
+                                <span class="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">⚡ জরুরি</span>
+                            </div>
+                            <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>
+                                শাহবাগ · ২ ব্যাগ প্রয়োজন
+                            </p>
+                        </div>
+                    </div>
+                    <a href="tel:01712345678" class="w-10 h-10 rounded-full flex items-center justify-center text-white flex-shrink-0" style="background:var(--red-primary);">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Emergency 2 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm" style="border-left:4px solid var(--red-dark);">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="font-black text-xl px-3 py-1 rounded-xl text-white" style="background:var(--red-dark);">AB+</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <p class="font-bold text-sm" style="color:#222;">স্কয়ার হাসপাতাল</p>
+                                <span class="text-[10px] bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-bold">আজকের মধ্যে</span>
+                            </div>
+                            <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>
+                                পান্থপথ · ১ ব্যাগ প্রয়োজন
+                            </p>
+                        </div>
+                    </div>
+                    <a href="tel:01712345679" class="w-10 h-10 rounded-full flex items-center justify-center text-white flex-shrink-0" style="background:var(--red-primary);">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Emergency 3 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm" style="border-left:4px solid var(--red-chili);">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="font-black text-xl px-3 py-1 rounded-xl text-white" style="background:var(--red-chili);">B−</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <p class="font-bold text-sm" style="color:#222;">ইউনাইটেড হাসপাতাল</p>
+                                <span class="text-[10px] bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full font-bold">কাল রাতের মধ্যে</span>
+                            </div>
+                            <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>
+                                গুলশান-২ · ৩ ব্যাগ প্রয়োজন
+                            </p>
+                        </div>
+                    </div>
+                    <a href="tel:01712345680" class="w-10 h-10 rounded-full flex items-center justify-center text-white flex-shrink-0" style="background:var(--red-primary);">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ════════════════════ END HOME ════════════════════ -->
+
+
+<!-- ════════════════════ SEARCH PAGE ════════════════════ -->
+<div id="page-search" class="page">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white" style="border-bottom:2px solid var(--red-border);">
+        <div class="w-11/12 mx-auto pt-3 pb-2 flex items-center gap-3">
+            <button onclick="showPage('home')" class="w-9 h-9 flex items-center justify-center rounded-full" style="background:var(--red-soft);">
+                <i class="fa-solid fa-arrow-left text-sm" style="color:var(--red-dark);"></i>
+            </button>
+            <div>
+                <h2 class="text-lg font-black leading-none" style="color:var(--red-dark);">রক্তদাতা খুঁজুন</h2>
+                <p class="text-[11px] text-gray-400">Blood Donor Search</p>
+            </div>
+        </div>
+        <!-- Search bar -->
+        <div class="w-11/12 mx-auto pb-3">
+            <div class="flex items-center gap-2 rounded-full px-4 py-2.5 border-2" style="background:#fafafa; border-color:var(--red-border);">
+                <i class="fa-solid fa-magnifying-glass text-sm" style="color:var(--red-primary);"></i>
+                <input type="text" placeholder="নাম বা এলাকা লিখুন..." class="bg-transparent flex-1 outline-none text-sm text-gray-700 placeholder-gray-300">
+                <button class="text-xs font-bold px-3 py-1 rounded-full text-white" style="background:var(--red-primary);">খুঁজুন</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blood Group Chips -->
+    <div class="w-11/12 mx-auto mt-4">
+        <p class="text-sm font-bold mb-2" style="color:var(--red-dark);">
+            <i class="fa-solid fa-droplet mr-1.5 text-xs" style="color:var(--red-primary);"></i>রক্তের গ্রুপ
+        </p>
+        <div class="flex flex-wrap gap-2" id="blood-chips">
+            <button class="chip active px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'all')">সব</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'A+')">A+</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'A-')">A−</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'B+')">B+</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'B-')">B−</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'O+')">O+</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'O-')">O−</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'AB+')">AB+</button>
+            <button class="chip px-4 py-1.5 rounded-full text-sm font-bold" onclick="filterBlood(this,'AB-')">AB−</button>
+        </div>
+    </div>
+
+    <!-- Area + Status Filter -->
+    <div class="w-11/12 mx-auto mt-3 flex gap-3 items-center">
+        <select class="flex-1 border-2 rounded-full px-4 py-2 text-sm outline-none bg-white" style="border-color:var(--red-border); color:#444;">
+            <option disabled selected>📍 এলাকা বেছে নিন</option>
+            <option>মিরপুর</option>
+            <option>মোহাম্মদপুর</option>
+            <option>গুলশান</option>
+            <option>ধানমন্ডি</option>
+            <option>উত্তরা</option>
+            <option>রামপুরা</option>
+            <option>বনানী</option>
+            <option>শাহবাগ</option>
+        </select>
+        <label class="flex items-center gap-2 text-sm font-bold cursor-pointer flex-shrink-0" style="color:var(--red-primary);">
+            <input type="checkbox" checked class="toggle toggle-sm" style="--tglbg:var(--red-primary);">
+            সক্রিয় শুধু
+        </label>
+    </div>
+
+    <!-- Results header -->
+    <div class="w-11/12 mx-auto mt-4 flex justify-between items-center">
+        <p class="text-sm font-bold" style="color:var(--red-dark);">
+            <span id="result-count">৬</span> জন দাতা পাওয়া গেছে
+        </p>
+        <p class="text-xs text-gray-400">নিকটতম দূরত্ব অনুযায়ী</p>
+    </div>
+
+    <!-- Donor Cards -->
+    <div class="w-11/12 mx-auto mt-3 space-y-3 mb-6" id="donor-list">
+
+        <!-- ─── Donor 1 ─── -->
+        <div class="donor-card bg-white rounded-2xl p-4 shadow-sm slide-up" data-blood="O+" style="animation-delay:0.05s;">
+            <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,var(--red-primary),var(--red-dark));">ফ</div>
+                        <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-primary);font-size:9px;line-height:18px;">O+</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm" style="color:#1a1a1a;">ফারহান হোসেন</h4>
+                        <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                            <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>মিরপুর-১০, ঢাকা
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">শেষ দান: ৩ মাস আগে · <span class="font-semibold text-green-600">৫ বার দিয়েছেন</span></p>
+                    </div>
+                </div>
+                <span class="badge-active text-[11px] px-2.5 py-1 rounded-full font-bold flex-shrink-0">✓ সক্রিয়</span>
+            </div>
+            <div class="mt-3 flex gap-2">
+                <a href="https://wa.me/8801712345678" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-white text-xs font-bold" style="background:#25D366;">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </a>
+                <a href="tel:01712345678" class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border-2" style="color:var(--red-primary);border-color:var(--red-primary);">
+                    <i class="fa-solid fa-phone text-xs"></i> কল করুন
+                </a>
+            </div>
+        </div>
+
+        <!-- ─── Donor 2 ─── -->
+        <div class="donor-card bg-white rounded-2xl p-4 shadow-sm slide-up" data-blood="A+" style="animation-delay:0.1s;">
+            <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,var(--red-chili),var(--red-primary));">স</div>
+                        <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-chili);font-size:9px;line-height:18px;">A+</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm" style="color:#1a1a1a;">সুমাইয়া আক্তার</h4>
+                        <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                            <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>মোহাম্মদপুর, ঢাকা
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">শেষ দান: ৪ মাস আগে · <span class="font-semibold text-green-600">৮ বার দিয়েছেন</span></p>
+                    </div>
+                </div>
+                <span class="badge-active text-[11px] px-2.5 py-1 rounded-full font-bold flex-shrink-0">✓ সক্রিয়</span>
+            </div>
+            <div class="mt-3 flex gap-2">
+                <a href="https://wa.me/8801812345678" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-white text-xs font-bold" style="background:#25D366;">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </a>
+                <a href="tel:01812345678" class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border-2" style="color:var(--red-primary);border-color:var(--red-primary);">
+                    <i class="fa-solid fa-phone text-xs"></i> কল করুন
+                </a>
+            </div>
+        </div>
+
+        <!-- ─── Donor 3 ─── -->
+        <div class="donor-card bg-white rounded-2xl p-4 shadow-sm slide-up" data-blood="B+" style="animation-delay:0.15s;">
+            <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,var(--red-dark),var(--red-primary));">ম</div>
+                        <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-dark);font-size:9px;line-height:18px;">B+</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm" style="color:#1a1a1a;">মাহমুদুল হক</h4>
+                        <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                            <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>গুলশান-২, ঢাকা
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">শেষ দান: ৫ মাস আগে · <span class="font-semibold text-green-600">৩ বার দিয়েছেন</span></p>
+                    </div>
+                </div>
+                <span class="badge-active text-[11px] px-2.5 py-1 rounded-full font-bold flex-shrink-0">✓ সক্রিয়</span>
+            </div>
+            <div class="mt-3 flex gap-2">
+                <a href="https://wa.me/8801912345678" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-white text-xs font-bold" style="background:#25D366;">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </a>
+                <a href="tel:01912345678" class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border-2" style="color:var(--red-primary);border-color:var(--red-primary);">
+                    <i class="fa-solid fa-phone text-xs"></i> কল করুন
+                </a>
+            </div>
+        </div>
+
+        <!-- ─── Donor 4 (Inactive) ─── -->
+        <div class="donor-card bg-white rounded-2xl p-4 shadow-sm slide-up opacity-70" data-blood="AB+" style="animation-delay:0.2s; border-left-color:#bbb;">
+            <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,#999,#777);">র</div>
+                        <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:#888;font-size:9px;line-height:18px;">AB+</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-gray-500">রাকিবুল ইসলাম</h4>
+                        <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                            <i class="fa-solid fa-location-dot text-[10px] text-gray-400"></i>ধানমন্ডি, ঢাকা
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">শেষ দান: ১ মাস আগে · <span class="font-semibold">৬ বার দিয়েছেন</span></p>
+                    </div>
+                </div>
+                <span class="badge-inactive text-[11px] px-2.5 py-1 rounded-full font-bold flex-shrink-0">✗ নিষ্ক্রিয়</span>
+            </div>
+            <div class="mt-3 flex gap-2">
+                <button disabled class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-white text-xs font-bold opacity-40" style="background:#25D366;">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </button>
+                <button disabled class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border-2 opacity-40" style="color:#aaa;border-color:#ccc;">
+                    <i class="fa-solid fa-phone text-xs"></i> কল করুন
+                </button>
+            </div>
+        </div>
+
+        <!-- ─── Donor 5 ─── -->
+        <div class="donor-card bg-white rounded-2xl p-4 shadow-sm slide-up" data-blood="O-" style="animation-delay:0.25s;">
+            <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,var(--red-primary),#ff6b6b);">না</div>
+                        <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-primary);font-size:9px;line-height:18px;">O−</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm" style="color:#1a1a1a;">নাফিসা খানম</h4>
+                        <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                            <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>উত্তরা, ঢাকা
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">শেষ দান: ৬ মাস আগে · <span class="font-semibold text-green-600">১২ বার দিয়েছেন</span></p>
+                    </div>
+                </div>
+                <span class="badge-active text-[11px] px-2.5 py-1 rounded-full font-bold flex-shrink-0">✓ সক্রিয়</span>
+            </div>
+            <div class="mt-3 flex gap-2">
+                <a href="https://wa.me/8801612345678" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-white text-xs font-bold" style="background:#25D366;">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </a>
+                <a href="tel:01612345678" class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border-2" style="color:var(--red-primary);border-color:var(--red-primary);">
+                    <i class="fa-solid fa-phone text-xs"></i> কল করুন
+                </a>
+            </div>
+        </div>
+
+        <!-- ─── Donor 6 ─── -->
+        <div class="donor-card bg-white rounded-2xl p-4 shadow-sm slide-up" data-blood="A-" style="animation-delay:0.3s;">
+            <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black text-white text-base" style="background:linear-gradient(135deg,var(--red-chili),var(--red-dark));">তা</div>
+                        <span class="absolute -bottom-1 -right-1 font-black text-white px-1.5 rounded-full" style="background:var(--red-chili);font-size:9px;line-height:18px;">A−</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm" style="color:#1a1a1a;">তানভীর আহমেদ</h4>
+                        <p class="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
+                            <i class="fa-solid fa-location-dot text-[10px]" style="color:var(--red-primary);"></i>রামপুরা, ঢাকা
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">শেষ দান: ৪ মাস আগে · <span class="font-semibold text-green-600">৪ বার দিয়েছেন</span></p>
+                    </div>
+                </div>
+                <span class="badge-active text-[11px] px-2.5 py-1 rounded-full font-bold flex-shrink-0">✓ সক্রিয়</span>
+            </div>
+            <div class="mt-3 flex gap-2">
+                <a href="https://wa.me/8801512345678" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-white text-xs font-bold" style="background:#25D366;">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </a>
+                <a href="tel:01512345678" class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border-2" style="color:var(--red-primary);border-color:var(--red-primary);">
+                    <i class="fa-solid fa-phone text-xs"></i> কল করুন
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- ════════════════════ END SEARCH ════════════════════ -->
+
+
+<!-- ════════════ BOTTOM NAVIGATION ════════════ -->
+<nav class="bottom-nav">
+    <div class="flex justify-around py-2 px-2">
+        <button onclick="showPage('home')" id="nav-home" class="nav-item active flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-house text-xl"></i>
+            <span class="text-[10px] font-bold">হোম</span>
+        </button>
+        <button onclick="showPage('search')" id="nav-search" class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-magnifying-glass text-xl"></i>
+            <span class="text-[10px] font-bold">খুঁজুন</span>
+        </button>
+        <button class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-droplet text-xl"></i>
+            <span class="text-[10px] font-bold">রক্ত চাই</span>
+        </button>
+        <button class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-comment-dots text-xl"></i>
+            <span class="text-[10px] font-bold">চ্যাট</span>
+        </button>
+        <button class="nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-user text-xl"></i>
+            <span class="text-[10px] font-bold">প্রোফাইল</span>
+        </button>
+    </div>
+</nav>
+
+
+<script>
+    /* ─── Page Switching ─── */
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + page).classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(b => {
+            b.classList.remove('active');
+            b.style.color = '#9ca3af';
+        });
+        const nb = document.getElementById('nav-' + page);
+        if (nb) { nb.classList.add('active'); nb.style.color = ''; }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ─── Blood Group Filter ─── */
+    function filterBlood(btn, type) {
+        document.querySelectorAll('#blood-chips .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cards = document.querySelectorAll('#donor-list > div');
+        let count = 0;
+        cards.forEach(card => {
+            const show = (type === 'all' || card.dataset.blood === type);
+            card.style.display = show ? 'block' : 'none';
+            if (show) count++;
+        });
+        document.getElementById('result-count').textContent = count + ' জন';
+    }
+</script>
+
+</body>
+</html>
